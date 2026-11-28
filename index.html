@@ -92,10 +92,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-app
 a{color:var(--sea)}
 a.mappa{color:inherit;text-decoration:underline dotted var(--sea);text-underline-offset:3px;text-decoration-thickness:1.5px}
 a.mappa:hover{color:var(--sea);text-decoration-style:solid}
-img{max-width:100%;height:auto;display:block}
 .wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 
-.hero{position:relative;color:#fff;background:#0b3d44 url("img/mindelo.jpg") center/cover no-repeat;min-height:340px;display:flex;align-items:flex-end}
+.hero{position:relative;color:#fff;background:linear-gradient(135deg,#0b3d44,#0f6f7c);min-height:340px;display:flex;align-items:flex-end}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(4,30,36,.78) 100%)}
 .hero .wrap{position:relative;width:100%;padding-top:calc(80px + env(safe-area-inset-top));padding-bottom:28px}
 .hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
@@ -107,6 +106,19 @@ nav.top .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-botto
 nav.top a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;font-size:.92rem}
 nav.top a:hover{background:var(--sea-soft);color:var(--sea)}
 
+.indice{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;box-shadow:var(--shadow)}
+.indice h2{font-size:1.2rem;margin:0 0 8px}
+.indice ul{list-style:none;margin:0;padding:0}
+.indice li.l1{border-top:1px solid var(--line)}
+.indice li.l1:first-child{border-top:0}
+.indice a{display:flex;align-items:center;min-height:32px;padding:4px 8px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.92rem}
+.indice a:hover{background:var(--sea-soft);color:var(--sea)}
+.indice li.l1>a,.indice summary a{font-weight:700;color:var(--sea);font-size:1rem;flex:1}
+.indice summary{display:flex;align-items:center;min-height:32px;cursor:pointer;color:var(--muted)}
+.indice details>ul{margin:0 0 6px 14px;padding-left:10px;border-left:2px solid var(--line)}
+.indice details>ul a{color:var(--muted)}
+.indice details>ul a:hover{color:var(--sea)}
+@media(min-width:700px){.indice details>ul{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}}
 main{padding-bottom:48px}
 section{margin-top:44px}
 h2{font-size:1.6rem;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
@@ -144,16 +156,6 @@ tr:last-child td{border-bottom:0}
 .day h3{margin:0;font-size:1.15rem}
 .day .head p{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
 .day .body{padding:14px 18px 6px}
-.day.photo{display:grid}
-@media(min-width:760px){
-  .day.photo{grid-template-columns:minmax(0,1fr) 330px}
-  .day.photo .head,.day.photo .body{grid-column:1}
-  .day.photo .pics{border-left:1px solid var(--line);grid-column:2;grid-row:1 / span 2;display:grid;grid-auto-rows:1fr}
-}
-@media(max-width:759px){ .day.photo .pics{border-top:1px solid var(--line)} }
-figure{margin:0;position:relative;min-height:230px;background:var(--idle-soft);overflow:hidden}
-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;color:#fff;font-size:.8rem;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 .note{background:var(--earth-soft);border-left:4px solid var(--earth);border-radius:10px;padding:10px 14px;margin:10px 0}
 .note b{color:var(--earth)}
 
@@ -163,7 +165,6 @@ figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;color
 .card h3{margin-top:0}
 .small{font-size:.88rem}
 .cost{font-size:.82em;color:var(--muted);font-weight:400}
-.credits li{font-size:.85rem;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem}
 
 .bgtotal{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
@@ -190,6 +191,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
 
 <nav class="top" aria-label="Sezioni">
   <div class="wrap">
+    <a href="#indice">Indice</a>
     <a href="#voli">Voli</a>
     <a href="#programma">Programma</a>
     <a href="#giorni">Giorno per giorno</a>
@@ -218,6 +220,21 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
   </p>
 
   <p class="small muted" style="margin-top:12px">I luoghi sottolineati con il puntino aprono Google Maps.</p>
+
+  <nav class="indice" id="indice" aria-label="Indice">
+    <h2>Indice</h2>
+    <ul class="l1s">
+      <li class="l1"><a class="solo" href="#voli">Voli</a></li>
+      <li class="l1"><a class="solo" href="#programma">Dove siamo quando</a></li>
+      <li class="l1"><details open><summary><a href="#giorni">Giorno per giorno</a></summary><ul><li><a href="#g-30nov-lisbona">30 nov · Lisbona</a></li><li><a href="#g-1dic-arrivo-a-sao-vicente">1 dic · Arrivo a São Vicente</a></li><li><a href="#g-2dic-giro-del-lato-est">2 dic · Giro del lato est di São Vicente</a></li><li><a href="#g-3dic-mindelo">3 dic · Mindelo</a></li><li><a href="#g-4dic-traghetto-e-strada">4 dic · Traghetto e strada di montagna verso…</a></li><li><a href="#g-5-7dic-valle-di-paul">5–7 dic · Valle di Paúl</a></li><li><a href="#g-8dic-da-paul-a-ponta-do">8 dic · Da Paúl a Ponta do Sol</a></li><li><a href="#g-9dic-fontainhas">9 dic · Fontainhas</a></li><li><a href="#g-10dic-ritorno-a-sao">10 dic · Ritorno a São Vicente</a></li><li><a href="#g-11dic-mindelo-giorno">11 dic · Mindelo, giorno libero</a></li><li><a href="#g-12dic-rientro">12 dic · Rientro</a></li></ul></details></li>
+      <li class="l1"><details open><summary><a href="#mangiare">Posti dove mangiare</a></summary><ul><li><a href="#m-lisbona">Lisbona</a></li><li><a href="#m-mindelo-centro">Mindelo centro</a></li><li><a href="#m-praia-da-laginha">Praia da Laginha</a></li><li><a href="#m-sao-pedro">São Pedro</a></li><li><a href="#m-salamansa">Salamansa</a></li><li><a href="#m-baia-das-gatas">Baía das Gatas</a></li><li><a href="#m-calhau-e-vulcano-viana">Calhau e Vulcano Viana</a></li><li><a href="#m-porto-novo">Porto Novo</a></li><li><a href="#m-valle-di-paul-sentiero-da">Valle di Paúl (sentiero da Cova)</a></li><li><a href="#m-vila-das-pombas-costa-di-p">Vila das Pombas (costa di Paúl)</a></li><li><a href="#m-ribeira-grande-e-xoxo">Ribeira Grande e Xôxô</a></li><li><a href="#m-ponta-do-sol">Ponta do Sol</a></li><li><a href="#m-fontainhas-e-cruzinha">Fontainhas e Cruzinha</a></li></ul></details></li>
+      <li class="l1"><details open><summary><a href="#musica">Musica dal vivo per la sera</a></summary><ul><li><a href="#mus-lisbona-e-mindelo-sera-p">Lisbona e Mindelo: sera per sera</a></li><li><a href="#mus-santo-antao-e-cultura-a">Santo Antão e cultura a Mindelo</a></li><li><a href="#mus-locali-a-mindelo">Locali a Mindelo</a></li></ul></details></li>
+      <li class="l1"><details open><summary><a href="#luoghi">Luoghi</a></summary><ul><li><a href="#luo-sao-vicente">São Vicente</a></li><li><a href="#luo-santo-antao">Santo Antão</a></li></ul></details></li>
+      <li class="l1"><details open><summary><a href="#bagaglio">Cosa portare</a></summary><ul><li><a href="#bag-meteo-dei-prossimi-giorn">Meteo dei prossimi giorni</a></li><li><a href="#bag-regole-del-bagaglio">Regole del bagaglio</a></li><li><a href="#bag-lista-da-spuntare">Lista da spuntare</a></li><li><a href="#bag-da-indossare-in-volo">Da indossare in volo</a></li><li><a href="#bag-vestiti-nello-zaino">Vestiti nello zaino</a></li><li><a href="#bag-scarpe">Scarpe</a></li><li><a href="#bag-bagno-e-igiene">Bagno e igiene</a></li><li><a href="#bag-salute">Salute</a></li><li><a href="#bag-documenti-e-soldi">Documenti e soldi</a></li><li><a href="#bag-elettronica">Elettronica</a></li><li><a href="#bag-per-il-bucato">Per il bucato</a></li><li><a href="#bag-per-i-trekking">Per i trekking</a></li><li><a href="#bag-comfort-in-volo">Comfort in volo</a></li><li><a href="#bag-da-comprare-sul-posto">Da comprare sul posto</a></li><li><a href="#bag-consigli-per-lo-zaino">Consigli per lo zaino</a></li></ul></details></li>
+      <li class="l1"><details open><summary><a href="#pratico">Informazioni pratiche</a></summary><ul><li><a href="#pra-documenti-dingresso">Documenti d’ingresso</a></li><li><a href="#pra-salute">Salute</a></li><li><a href="#pra-soldi">Soldi</a></li><li><a href="#pra-telefono-e-dati">Telefono e dati</a></li><li><a href="#pra-meteo-di-dicembre">Meteo di dicembre</a></li><li><a href="#pra-traghetto-mindeloporto-n">Traghetto Mindelo–Porto Novo</a></li><li><a href="#pra-spese-gia-note">Spese già note</a></li></ul></details></li>
+      <li class="l1"><details open><summary><a href="#fonti">Fonti e crediti</a></summary><ul><li><a href="#fon-fonti-consultate">Fonti consultate</a></li></ul></details></li>
+    </ul>
+  </nav>
 
   <section id="voli">
     <h2>Voli</h2>
@@ -262,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
 
     <div class="days">
 
-      <article class="day">
+      <article class="day" id="g-30nov-lisbona">
         <div class="head">
           <div class="date"><b>30</b><span>nov</span></div>
           <div><h3>Lisbona</h3><p><span class="chip fisso">Fisso</span></p></div>
@@ -289,7 +306,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
         </div>
       </article>
 
-      <article class="day photo">
+      <article class="day" id="g-1dic-arrivo-a-sao-vicente">
         <div class="head">
           <div class="date"><b>1</b><span>dic</span></div>
           <div><h3>Arrivo a São Vicente</h3><p><span class="chip fisso">Volo fisso</span> <span class="chip fisso">Tartarughe e Laginha</span></p></div>
@@ -303,13 +320,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
           </ul>
           <div class="note"><b>Cosa fare per il check-in a Las Rochas (1° dicembre):</b> scrivere alla struttura <b>il giorno prima della partenza (30 novembre)</b> comunicando i dettagli del volo, l’orario previsto di arrivo all’appartamento (specificando se si va prima a São Pedro o dritte da loro) e se si vuole il loro taxi all’aeroporto <span class="cost">(1.200 CVE / 12 € di giorno, 1.500 CVE / 15 € di notte)</span>, perché i gestori lavorano a Mindelo e vengono sul posto apposta all’orario concordato per accoglierci.</div>
         </div>
-        <div class="pics two">
-          <figure><img src="img/laginha.jpg" alt="Spiaggia di Praia da Laginha a Mindelo, sabbia chiara e mare turchese" loading="lazy"><figcaption>Praia da Laginha, Mindelo</figcaption></figure>
-          <figure><img src="img/tartaruga.jpg" alt="Tartaruga marina che nuota" loading="lazy"><figcaption>Tartaruga marina (foto d’archivio, non scattata a Capo Verde)</figcaption></figure>
-        </div>
       </article>
 
-      <article class="day photo">
+      <article class="day" id="g-2dic-giro-del-lato-est">
         <div class="head">
           <div class="date"><b>2</b><span>dic</span></div>
           <div><h3>Giro del lato est di São Vicente</h3><p><span class="chip proposta">Proposta</span></p></div>
@@ -321,12 +334,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
             <li>Eventuale: <b><a class="mappa" href="https://www.google.com/maps/place/Ilha+de+Santa+Luzia/data=!4m2!3m1!1s0x94edcc00a2acabb:0xa5ca53604a3338d1" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Santa Luzia</a></b>, riserva naturale disabitata di fronte a São Vicente (solo se sul posto si trova una barca autorizzata con permesso ambientale e mare calmo; in alternativa la si ammira dall’alto da Monte Verde e da Calhau).</li>
           </ul>
         </div>
-        <div class="pics">
-          <figure><img src="img/gatas.jpg" alt="Costa di São Vicente con onde e montagne, tra Baía das Gatas e Calhau" loading="lazy"><figcaption>La costa tra Calhau e Baía das Gatas</figcaption></figure>
-        </div>
       </article>
 
-      <article class="day">
+      <article class="day" id="g-3dic-mindelo">
         <div class="head">
           <div class="date"><b>3</b><span>dic</span></div>
           <div><h3>Mindelo</h3><p><span class="chip proposta">Proposta</span></p></div>
@@ -340,7 +350,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
         </div>
       </article>
 
-      <article class="day photo">
+      <article class="day" id="g-4dic-traghetto-e-strada">
         <div class="head">
           <div class="date"><b>4</b><span>dic</span></div>
           <div><h3>Traghetto e strada di montagna verso Paúl</h3><p><span class="chip fisso">Traghetto e taxi fissi</span> <span class="chip decidere">Alloggio</span></p></div>
@@ -367,12 +377,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
           </div>
           <p class="small muted">Voti Booking; prezzi indicativi trovati il 27/11/2026, da verificare su Booking con le date e per 4 persone.</p>
         </div>
-        <div class="pics">
-          <figure><img src="img/cova.jpg" alt="Cratere di Cova a Santo Antão, con campi terrazzati e pini" loading="lazy"><figcaption>Il cratere di Cova</figcaption></figure>
-        </div>
       </article>
 
-      <article class="day photo">
+      <article class="day" id="g-5-7dic-valle-di-paul">
         <div class="head">
           <div class="date"><b>5–7</b><span>dic</span></div>
           <div><h3><a class="mappa" href="https://www.google.com/maps/place/Pa%C3%BAl+Valley+Trail/data=!4m2!3m1!1s0x94f0764f0dc4ac3:0xa52350b28c43b35" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Valle di Paúl</a></h3><p><span class="chip fisso">4 notti a Paúl</span></p></div>
@@ -385,12 +392,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
             <li>Musica: a <a class="mappa" href="https://www.google.com/maps/place/Vila+das+Pombas/data=!4m2!3m1!1s0x94fa9df1e53c367:0x8cf191a7ed43263a" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Vila das Pombas</a> il locale <a class="mappa" href="https://www.google.com/maps/place/Atelier/data=!4m2!3m1!1s0x94f07aef6a29359:0x516ef844d7120d64" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Atelier</a> (o in alternativa <a class="mappa" href="https://www.google.com/maps/place/Del%C3%ADcias+de+D%C3%BA/data=!4m2!3m1!1s0x94fa9024ef54ec3:0x578cf3736c9bf7ca" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Delícias de Dú</a>) ha musica nel fine settimana (venerdì 4 o sabato 5), da confermare sul posto.</li>
           </ul>
         </div>
-        <div class="pics">
-          <figure><img src="img/paul.jpg" alt="Montagne verdi e nuvole sulla valle di Paúl" loading="lazy"><figcaption>La valle di Paúl</figcaption></figure>
-        </div>
       </article>
 
-      <article class="day photo">
+      <article class="day" id="g-8dic-da-paul-a-ponta-do">
         <div class="head">
           <div class="date"><b>8</b><span>dic</span></div>
           <div><h3>Da Paúl a <a class="mappa" href="https://www.google.com/maps/place/Ponta+do+Sol/data=!4m2!3m1!1s0x94fa89db053d967:0xb3303b942462da53" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Ponta do Sol</a></h3><p><span class="chip fisso">2 notti a Ponta do Sol</span></p></div>
@@ -414,12 +418,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
           </div>
           <p class="small muted">Voti Booking; prezzi indicativi trovati il 27/11/2026, da verificare su Booking con le date e per 4 persone.</p>
         </div>
-        <div class="pics">
-          <figure><img src="img/pontadosol.jpg" alt="Il paese di Ponta do Sol su una punta sul mare" loading="lazy"><figcaption>Ponta do Sol</figcaption></figure>
-        </div>
       </article>
 
-      <article class="day photo">
+      <article class="day" id="g-9dic-fontainhas">
         <div class="head">
           <div class="date"><b>9</b><span>dic</span></div>
           <div><h3><a class="mappa" href="https://www.google.com/maps/place/Fontainhas/data=!4m2!3m1!1s0x94fa63047e56109:0x2c3e94c7f839c6d1" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Fontainhas</a></h3><p><span class="chip proposta">Proposta</span></p></div>
@@ -431,12 +432,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
             <li><b>Alternativa valida 2 (trekking completo fino a <a class="mappa" href="https://www.google.com/maps/place/Cruzinha+da+Gar%C3%A7a/data=!4m2!3m1!1s0x94fa72203080da7:0x31a028924a75ce5b" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Cruzinha</a>)</b>: andare al mattino da Ponta do Sol a Cruzinha — <b>soluzione più conveniente in 4</b>: <b>taxi condiviso diviso in 4</b> <span class="cost">(~2.500–3.000 CVE / <b>23–27 € in tutto, 6–7 € a testa</b>, 45 min)</span> oppure <i>aluguer</i> cambiando a Ribeira Grande <span class="cost">(~500 CVE / 4,50 € a testa)</span> — e percorrere il sentiero costiero al contrario da Cruzinha a Ponta do Sol (<b>circa 13,5 km, 5–6 ore a piedi</b>), così da non rischiare di restare senza mezzi a Cruzinha dopo le 16:00.</li>
           </ul>
         </div>
-        <div class="pics">
-          <figure><img src="img/fontainhas.jpg" alt="Sentiero con muretto di pietra verso Fontainhas, villaggio sulle pareti della gola" loading="lazy"><figcaption>Il sentiero verso Fontainhas</figcaption></figure>
-        </div>
       </article>
 
-      <article class="day">
+      <article class="day" id="g-10dic-ritorno-a-sao">
         <div class="head">
           <div class="date"><b>10</b><span>dic</span></div>
           <div><h3>Ritorno a São Vicente</h3><p><span class="chip fisso">Fisso</span> <span class="chip decidere">Corsa da scegliere</span></p></div>
@@ -465,7 +463,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
         </div>
       </article>
 
-      <article class="day">
+      <article class="day" id="g-11dic-mindelo-giorno">
         <div class="head">
           <div class="date"><b>11</b><span>dic</span></div>
           <div><h3>Mindelo, giorno libero</h3><p><span class="chip proposta">Proposta</span></p></div>
@@ -480,7 +478,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
         </div>
       </article>
 
-      <article class="day">
+      <article class="day" id="g-12dic-rientro">
         <div class="head">
           <div class="date"><b>12</b><span>dic</span></div>
           <div><h3>Rientro</h3><p><span class="chip fisso">Voli fissi</span></p></div>
@@ -504,67 +502,67 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       <table>
         <thead><tr><th>Luogo</th><th>Consigliato in base alle recensioni</th><th>Alternativa valida</th></tr></thead>
         <tbody>
-          <tr>
+          <tr id="m-lisbona">
             <td><b>Lisbona</b><br><span class="small muted">30 novembre</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/A+Provinciana/data=!4m2!3m1!1s0xd193380d3097df5:0xfd97baa88fe11401" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">A Provinciana</a></b> <span class="cost"><span class="cost">(~12–15 € a testa)</span></span> — <b>4,5 ★</b> su ~3.990 rec., Baixa/Rossio: storica <i>tasca</i> portoghese in un vicolo del centro, molto conveniente per baccalà e pesce alla griglia.</td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/O+Velho+Eurico/data=!4m2!3m1!1s0xd19347812f02635:0x858535ac0b899a25" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">O Velho Eurico</a></b> <span class="cost"><span class="cost">(~15–20 € a testa)</span></span> — <b>4,4 ★</b> su ~4.400 rec., Mouraria, cucina tipica (c’è fila) — oppure <b><a class="mappa" href="https://www.google.com/maps/place/Time+Out+Market+Lisboa/data=!4m2!3m1!1s0xd193487595e6075:0x138fe14e4972dc92" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Time Out Market</a></b> <span class="cost"><span class="cost">(~15–22 € a testa)</span></span> — <b>4,4 ★</b> su 77.000+ rec., Cais do Sodré, mercato coperto con decine di cucine.</td>
           </tr>
-          <tr>
+          <tr id="m-mindelo-centro">
             <td><b>Mindelo centro</b><br><span class="small muted">São Vicente</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Casa+da+Morna/data=!4m2!3m1!1s0x94f1978b073e3c9:0x4f3ed5f4a41050a4" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Casa da Morna</a></b> <span class="cost"><span class="cost">(~12–16 € / 1.300–1.800 CVE a testa)</span></span> — <b>4,5 ★</b> su ~285 rec., Avenida Marginal: il voto più alto sul lungomare per pesce, <i>cachupa</i> e musica dal vivo (prenotare su <a href="https://casadamorna.com" target="_blank" rel="noopener noreferrer">casadamorna.com</a>). Per gelato/dolci: <b><a class="mappa" href="https://www.google.com/maps/place/Cremositos/data=!4m2!3m1!1s0x94f1ea89249ac31:0x551cc5d15a0be79f" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Cremositos</a></b> <span class="cost"><span class="cost">(~2,50–4 € / 280–450 CVE a testa)</span></span> — <b>4,4 ★</b> su ~420 rec.</td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Le+Metalo/data=!4m2!3m1!1s0x94f1f00c318b977:0xe042dcb99f9ec598" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Le Metalo</a></b> <span class="cost"><span class="cost">(~10–15 € / 1.100–1.650 CVE a testa)</span></span> — <b>4,4 ★</b> su ~955 rec., <b><a class="mappa" href="https://www.google.com/maps/place/Taverna/data=!4m2!3m1!1s0x94f1c02cd931227:0x598bb7086d623cca" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Taverna</a></b> <span class="cost"><span class="cost">(~12–18 € / 1.300–2.000 CVE a testa)</span></span> — <b>4,2 ★</b> su ~840 rec., <b><a class="mappa" href="https://www.google.com/maps/place/Elvis+Restobar/data=!4m2!3m1!1s0x94f1ea894e39469:0x7d969a11d503fcc0" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Elvis Restobar</a></b> <span class="cost"><span class="cost">(~8–12 € / 900–1.300 CVE a testa)</span></span> — <b>4,2 ★</b> su ~330 rec., o <b><a class="mappa" href="https://www.google.com/maps/place/Casa+Caf%C3%A9+Mindelo/data=!4m2!3m1!1s0x94f1eaf49725629:0x6a4774968e032e2" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Casa Café Mindelo</a></b> <span class="cost"><span class="cost">(~6–12 € / 650–1.300 CVE a testa)</span></span> — <b>4,1 ★</b> su ~1.330 rec. Più tradizionali ma con servizio lento: <a class="mappa" href="https://www.google.com/maps/place/La+Pergola/data=!4m2!3m1!1s0x94f1ea8caa8cbcb:0x665ed3121f2d3a54" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">La Pergola</a> <span class="cost"><span class="cost">(~10–15 € a testa)</span></span> 3,9 ★, <a class="mappa" href="https://www.google.com/maps/place/Restaurante+Nautilus/data=!4m2!3m1!1s0x94f1ea8c68a7563:0x1560ba375b4d89b0" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Nautilus</a> <span class="cost"><span class="cost">(~10–15 € a testa)</span></span> 3,8 ★ e <a class="mappa" href="https://www.google.com/maps/place/Chez+Loutcha/data=!4m2!3m1!1s0x94f1ea0d6d0bf81:0x1aac360d0e00fa32" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Chez Loutcha</a> <span class="cost"><span class="cost">(~8–13 € a testa)</span></span> 3,7 ★.</td>
           </tr>
-          <tr>
+          <tr id="m-praia-da-laginha">
             <td><b>Praia da Laginha</b><br><span class="small muted">São Vicente</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Caravela/data=!4m2!3m1!1s0x94f1c03c12f72e3:0x85e9e8799af8b626" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">O Caravela</a></b> <span class="cost"><span class="cost">(~10–15 € / 1.100–1.650 CVE a testa)</span></span> — <b>4,1 ★</b> su ~1.780 rec.: il più recensito della spiaggia, tavoli sulla sabbia e ottimo pesce fresco alla griglia dopo il bagno.</td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Kalimba+Beach+Club/data=!4m2!3m1!1s0x94f1c022199e5a7:0xa37d109561323c03" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Kalimba Beach Club</a></b> <span class="cost"><span class="cost">(~12–18 € / 1.300–2.000 CVE a testa)</span></span> — <b>3,9 ★</b> su ~985 rec.: all’estremità nord della spiaggia, consigliato per aperitivo al tramonto e piatti leggeri.</td>
           </tr>
-          <tr>
+          <tr id="m-sao-pedro">
             <td><b>São Pedro</b><br><span class="small muted">Tartarughe, 1° dic</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Bar+Bistro+Santo+Andr%C3%A9/data=!4m2!3m1!1s0x94f1849e75ab123:0x74ccd1e2eb677b50" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Bar Bistro Santo André</a></b> <span class="cost"><span class="cost">(~8–14 € / 900–1.550 CVE a testa)</span></span> — <b>4,3 ★</b> su ~200 rec.: il più apprezzato del villaggio per calamari alla griglia, sashimi di tonno fresco, pollo e accoglienza.</td>
             <td>Ristorante dell’<b><a class="mappa" href="https://www.google.com/maps/place/Foya+Branca/data=!4m2!3m1!1s0x94f18363d6d7741:0xd3111554531b18ba" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Hotel Foya Branca</a></b> <span class="cost"><span class="cost">(~12–18 € / 1.300–2.000 CVE a testa)</span></span> — <b>3,9 ★</b> su ~475 rec. — oppure ordinare il pescato alla griglia direttamente ai pescatori sulla spiaggia <span class="cost"><span class="cost">(~6–10 € / 650–1.100 CVE a testa)</span></span>.</td>
           </tr>
-          <tr>
+          <tr id="m-salamansa">
             <td><b>Salamansa</b><br><span class="small muted">Giro est, 2 dic</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/La+Cr%C3%A9perie+Chez+Zo%C3%A9/data=!4m2!3m1!1s0x94f1dd11528457b:0x9a0897604e763ad1" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">La Créperie Chez Zoé</a></b> <span class="cost"><span class="cost">(~6–10 € / 650–1.100 CVE a testa)</span></span> — <b>4,5 ★</b> su ~225 rec.: piccola oasi vicino alla spiaggia, ottime recensioni per galette salate, crêpes dolci e succhi freschi.</td>
             <td>Proseguire 10 minuti fino a Baía das Gatas o Calhau per un pranzo di pesce completo.</td>
           </tr>
-          <tr>
+          <tr id="m-baia-das-gatas">
             <td><b>Baía das Gatas</b><br><span class="small muted">Giro est, 2 dic</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Churrasqueira+Baia+das+Gatas/data=!4m2!3m1!1s0x94f1f434f74bef3:0x1f3a43f22c3f7956" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Churrasqueira’s Grill</a></b> <span class="cost"><span class="cost">(~6–10 € / 650–1.100 CVE a testa)</span></span> — <b>4,3 ★</b>: griglieria informale vicino alla laguna per carne e pesce alla brace conveniente.</td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Restaurante+Ba%C3%ADa+das+Gatas/data=!4m2!3m1!1s0x94f1dfe37e03725:0x1ae7cd4748b0e96d" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Restaurante Baía das Gatas</a></b> <span class="cost"><span class="cost">(~9–14 € / 1.000–1.550 CVE a testa)</span></span> — <b>3,8 ★</b> su ~210 rec., affacciato direttamente sulla baia.</td>
           </tr>
-          <tr>
+          <tr id="m-calhau-e-vulcano-viana">
             <td><b>Calhau e Vulcano Viana</b><br><span class="small muted">Pranzo 2 dic</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Restaurante+Hamburg/data=!4m2!3m1!1s0x94ee05ab210125f:0x6d5547ae386f4c0c" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Restaurante Hamburg</a></b> <span class="cost"><span class="cost">(~10–16 € / 1.100–1.750 CVE a testa)</span></span> — <b>4,2 ★</b> su ~430 rec.: terrazza sull’oceano, recensito benissimo per pesce fresco alla griglia, aragosta e porzioni abbondanti.</td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Chez+Loutcha+Calhau/data=!4m2!3m1!1s0x94ee1b36d20d7ef:0xd5da907a0e34aefc" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Chez Loutcha (sede di Calhau)</a></b> <span class="cost"><span class="cost">(~10–14 € / 1.100–1.550 CVE a testa)</span></span> — <b>3,9 ★</b> su ~45 rec., noto soprattutto nel fine settimana per il buffet capoverdiano sul mare.</td>
           </tr>
-          <tr>
+          <tr id="m-porto-novo">
             <td><b>Porto Novo</b><br><span class="small muted">Traghetti 4 e 10 dic</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/La+Lampara/data=!4m2!3m1!1s0x94f05a65d37db7f:0x23bd637529500ec2" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">La Lampara</a></b> <span class="cost"><span class="cost">(~10–15 € / 1.100–1.650 CVE a testa)</span></span> — <b>4,1 ★</b> su ~80 rec.: cucina italo-capoverdiana molto curata con pescato del giorno su lavagna.</td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Carvoeiros/data=!4m2!3m1!1s0x94f05a28b52e5a9:0x88162743e830f014" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Carvoeiros</a></b> <span class="cost"><span class="cost">(~7–12 € / 750–1.300 CVE a testa)</span></span>, terrazza sul mare vicino al porto dei traghetti, comodo per tonno alla piastra o <i>cachupa</i> prima dell’imbarco.</td>
           </tr>
-          <tr>
+          <tr id="m-valle-di-paul-sentiero-da">
             <td><b>Valle di Paúl (sentiero da Cova)</b><br><span class="small muted">4–7 dicembre</span></td>
             <td><b><a class="mappa" href="https://maps.app.goo.gl/yaLFJrSfKC1UVz1t7" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Ady &amp; Juju</a></b> <span class="cost"><span class="cost">(~10–15 € / 1.100–1.650 CVE a testa)</span></span> — <b>4,9 ★</b> su 400 rec., Fajã de Cima: il voto più alto di tutta Santo Antão; terrazza sulla valle, tonno marinato, <i>cachupa</i>, succhi e gelati fatti in casa (prenotare in giornata per la cena).</td>
             <td><b><a class="mappa" href="https://maps.app.goo.gl/re11i9NfzvPLFZ346" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">O Curral</a></b> <span class="cost"><span class="cost">(~3–8 € / 330–900 CVE a testa)</span></span> — <b>4,7 ★</b> su ~310 rec., Chã de João Vaz (ideale per merenda/pranzo con formaggio di capra e succhi bio), <b><a class="mappa" href="https://www.google.com/maps/place/Casa+das+Ilhas/data=!4m2!3m1!1s0x94f077ab80a0523:0x2588e4dde9926b7f" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Casa das Ilhas</a></b> <span class="cost"><span class="cost">(~10–14 € / 1.100–1.550 CVE a testa)</span></span> — <b>4,7 ★</b> su ~165 rec., e la distilleria <b><a class="mappa" href="https://maps.app.goo.gl/bwQ34m7tDWzCRRY47" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Beth d’Kinha</a></b> <span class="cost"><span class="cost">(~6–10 € / 650–1.100 CVE a testa)</span></span> — <b>4,3 ★</b> su 80 rec., Eito.</td>
           </tr>
-          <tr>
+          <tr id="m-vila-das-pombas-costa-di-p">
             <td><b>Vila das Pombas (costa di Paúl)</b><br><span class="small muted">4–7 dicembre</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Del%C3%ADcias+de+D%C3%BA/data=!4m2!3m1!1s0x94fa9024ef54ec3:0x578cf3736c9bf7ca" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Delícias de Dú</a></b> <span class="cost"><span class="cost">(~8–13 € / 900–1.450 CVE a testa)</span></span> — <b>4,6 ★</b> su ~130 rec.: terrazza sull’oceano premiata dalle recensioni per il polpo, il pesce fresco alla griglia e i piatti tipici (<i>comida di terra</i>).</td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Casa+Maracuj%C3%A1/data=!4m2!3m1!1s0x94f0758dfa2e6c1:0xe536b825e966cbd3" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Casa Maracujá</a></b> <span class="cost"><span class="cost">(~8–14 € / 900–1.550 CVE a testa)</span></span> — <b>4,5 ★</b> su ~500 rec. (il più recensito di Pombas, sul mare) o <b><a class="mappa" href="https://www.google.com/maps/place/Paladar+Restaura%C3%A7%C3%A3o+Pub/data=!4m2!3m1!1s0x94f077ca0b488a9:0x224d86201c62f5c2" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Paladar Restauração Pub</a></b> <span class="cost"><span class="cost">(~7–12 € / 750–1.300 CVE a testa)</span></span>.</td>
           </tr>
-          <tr>
+          <tr id="m-ribeira-grande-e-xoxo">
             <td><b>Ribeira Grande e Xôxô</b><br><span class="small muted">8 dicembre</span></td>
             <td>A Xôxô: <b><a class="mappa" href="https://www.google.com/maps/place/Casa+X%C3%B4x%C3%B4/data=!4m2!3m1!1s0x94f078c12954efb:0x2d707f520fb62f0" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Casa Xôxô</a></b> <span class="cost"><span class="cost">(~10–14 € / 1.100–1.550 CVE a testa)</span></span> — <b>4,4 ★</b> su ~135 rec., terrazza panoramica nella valle con cucina casalinga. A Ribeira Grande: <b><a class="mappa" href="https://www.google.com/maps/place/Cantinho+da+Amizade/data=!4m2!3m1!1s0x94fa85c0ae69013:0xaab4c33fd79acc0" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Cantinho da Amizade</a></b> <span class="cost"><span class="cost">(~6–10 € / 650–1.100 CVE a testa)</span></span> — <b>4,4 ★</b> su ~180 rec.</td>
             <td>A Ribeira Grande: <b><a class="mappa" href="https://www.google.com/maps/place/Divin+Art/data=!4m2!3m1!1s0x94fa866e071940d:0x33d0964bf765b0a0" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Divin’Art</a></b> <span class="cost"><span class="cost">(~8–13 € / 900–1.450 CVE a testa)</span></span> — <b>4,3 ★</b> su ~320 rec. — oppure <b><a class="mappa" href="https://www.google.com/maps/place/Mel%C3%ADcia/data=!4m2!3m1!1s0x94fa931958e273b:0x964b9ea806245203" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Melícia</a></b> <span class="cost"><span class="cost">(~6–10 € / 650–1.100 CVE a testa)</span></span> — <b>4,3 ★</b> su 300 rec.</td>
           </tr>
-          <tr>
+          <tr id="m-ponta-do-sol">
             <td><b>Ponta do Sol</b><br><span class="small muted">8–9 dicembre</span></td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/Kommil+Foo/data=!4m2!3m1!1s0x94fa9003c2202f3:0xdf49a7da57a9d07b" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Kommil Foo</a></b> <span class="cost"><span class="cost">(~12–18 € / 1.300–2.000 CVE a testa)</span></span> — <b>4,6 ★</b> su ~70 rec. (cucina creativa franco-capoverdiana, voto più alto del paese) e <b><a class="mappa" href="https://www.google.com/maps/place/Restaurante+Caleta/data=!4m2!3m1!1s0x94fa89e027f33cd:0xf0862bdfd6eedea0" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Caleta</a></b> <span class="cost"><span class="cost">(~8–14 € / 900–1.550 CVE a testa)</span></span> — <b>4,4 ★</b> su 550 rec. (il più recensito direttamente sul lungomare).</td>
             <td><b><a class="mappa" href="https://www.google.com/maps/place/M%C3%BAsica+do+Mar/data=!4m2!3m1!1s0x94fa89e1b6f232b:0xcf3f056c96437655" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Música do Mar</a></b> <span class="cost"><span class="cost">(~7–12 € / 750–1.300 CVE a testa)</span></span> — <b>4,4 ★</b> su ~185 rec., pesce fresco conveniente (meglio di <a class="mappa" href="https://www.google.com/maps/place/O+Veleiro/data=!4m2!3m1!1s0x94fa89e1f29cc77:0xf6a94cab39be5f7b" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">O Veleiro</a> <span class="cost"><span class="cost">(~7–11 € a testa)</span></span> che ha 3,5 ★).</td>
           </tr>
-          <tr>
+          <tr id="m-fontainhas-e-cruzinha">
             <td><b>Fontainhas e Cruzinha</b><br><span class="small muted">Trekking 9 dic</span></td>
             <td>A Fontainhas: <b><a class="mappa" href="https://www.google.com/maps/place/Bar+Tchu/data=!4m2!3m1!1s0x94fa62dc1418d1d:0xf81811c4c99e686a" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Bar Tchu</a></b> <span class="cost"><span class="cost">(~2–6 € / 220–650 CVE a testa)</span></span> — <b>4,5 ★</b> su ~105 rec., terrazza affacciata sul precipizio per bibite fresche, caffè e spuntini.</td>
             <td>A Cruzinha da Garça (per chi fa il sentiero completo): <b><a class="mappa" href="https://www.google.com/maps/place/Sonafish/data=!4m2!3m1!1s0x94fa75a27bf40db:0x81f72d434be3aad9" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Restaurante Sonafish</a></b> <span class="cost"><span class="cost">(~7–12 € / 750–1.300 CVE a testa)</span></span> — <b>4,2 ★</b> su ~40 rec., pesce appena pescato di fronte all’oceano.</td>
@@ -579,7 +577,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
     <p class="lead">Mindelo è la capitale musicale di Capo Verde (morna, coladeira, funaná), ma anche a Lisbona e nei paesi costieri di Santo Antão ci sono ottimi posti dove ascoltare musica dal vivo la sera. Le sere di punta a Mindelo vanno da giovedì a domenica (massimo venerdì e sabato), con inizio di solito dopo le 21:00.</p>
     <div class="cols two">
       <div class="card">
-        <h3>Lisbona e Mindelo: sera per sera</h3>
+        <h3 id="mus-lisbona-e-mindelo-sera-p">Lisbona e Mindelo: sera per sera</h3>
         <ul>
           <li><b>Lunedì 30 novembre (Lisbona, sera prima dell’aeroporto)</b>: proposta con <i>fado vadio</i> dal vivo da <b><a class="mappa" href="https://www.google.com/maps/place/Tasca+do+Chico/data=!4m2!3m1!1s0xd19347fbfe64793:0xd775cc449723521c" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Tasca do Chico</a></b> al Bairro Alto (aperta il lunedì dalle 19:00, fado dalle 21:00, ingresso libero <span class="cost">con consumazione minima ~10 € a testa</span>); <b>in alternativa</b>: jam session acustiche intime da <b><a class="mappa" href="https://www.google.com/maps/place/Tejo+Bar/data=!4m2!3m1!1s0xd193475baf42f97:0x216cb29821ece2fe" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Tejo Bar</a></b> (4,7 ★, Alfama) o serata fino a tardi da <b><a class="mappa" href="https://www.google.com/maps/place/Pens%C3%A3o+Amor/data=!4m2!3m1!1s0xd19347dd00a8933:0x8f8387048112a1ae" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Pensão Amor</a></b> (4,4 ★, Cais do Sodré, aperto fino alle 03:00–04:00).</li>
           <li><b>Martedì 1 dicembre (Mindelo)</b>: proposta con aperitivo e vinili capoverdiani da <b><a class="mappa" href="https://maps.app.goo.gl/C1SXE64WRxSYdXnD8" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Bombu Mininu</a></b> (Rua São João, spesso anche sessioni acustiche e <i>ponche</i>) e cena con musica da <b><a class="mappa" href="https://www.google.com/maps/place/Le+Metalo/data=!4m2!3m1!1s0x94f1f00c318b977:0xe042dcb99f9ec598" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Le Metalo</a></b> (4,4 ★) o <b><a class="mappa" href="https://www.google.com/maps/place/Casa+Tchicau/data=!4m2!3m1!1s0x94f1ea68215776b:0x915bf49b3b8b9375" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Casa Tchicau</a></b>; <b>in alternativa</b>: cena sul lungomare da <b><a class="mappa" href="https://www.google.com/maps/place/Restaurante+Nautilus/data=!4m2!3m1!1s0x94f1ea8c68a7563:0x1560ba375b4d89b0" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Nautilus</a></b> o in centro da <b><a class="mappa" href="https://www.google.com/maps/place/Chez+Loutcha/data=!4m2!3m1!1s0x94f1ea0d6d0bf81:0x1aac360d0e00fa32" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Chez Loutcha</a></b>.</li>
@@ -590,7 +588,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
         </ul>
       </div>
       <div class="card">
-        <h3>Santo Antão (sera) e cultura a Mindelo</h3>
+        <h3 id="mus-santo-antao-e-cultura-a">Santo Antão (sera) e cultura a Mindelo</h3>
         <ul>
           <li><b>Venerdì 4 – lunedì 7 a <a class="mappa" href="https://www.google.com/maps/place/Vila+das+Pombas/data=!4m2!3m1!1s0x94fa9df1e53c367:0x8cf191a7ed43263a" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Vila das Pombas</a> (Paúl)</b>: proposta nel fine settimana (venerdì 4 e sabato 5) da <b><a class="mappa" href="https://www.google.com/maps/place/Atelier/data=!4m2!3m1!1s0x94f07aef6a29359:0x516ef844d7120d64" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Atelier</a></b>; <b>in alternativa</b>: musica acustica in terrazza sull’oceano da <b><a class="mappa" href="https://www.google.com/maps/place/Del%C3%ADcias+de+D%C3%BA/data=!4m2!3m1!1s0x94fa9024ef54ec3:0x578cf3736c9bf7ca" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Delícias de Dú</a></b> (4,6 ★) o serata da <b><a class="mappa" href="https://www.google.com/maps/place/Paladar+Restaura%C3%A7%C3%A3o+Pub/data=!4m2!3m1!1s0x94f077ca0b488a9:0x224d86201c62f5c2" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Paladar Restauração Pub</a></b>.</li>
           <li><b>Martedì 8 e mercoledì 9 a <a class="mappa" href="https://www.google.com/maps/place/Ponta+do+Sol/data=!4m2!3m1!1s0x94fa89db053d967:0xb3303b942462da53" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Ponta do Sol</a></b>: proposta sulla terrazza sul mare di <b><a class="mappa" href="https://www.google.com/maps/place/M%C3%BAsica+do+Mar/data=!4m2!3m1!1s0x94fa89e1b6f232b:0xcf3f056c96437655" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Música do Mar</a></b> (4,4 ★, organizza regolarmente sessioni acustiche serali fronte oceano); <b>in alternativa</b>: <b><a class="mappa" href="https://www.google.com/maps/place/Gato+Preto/data=!4m2!3m1!1s0x94fa89e6cd8b67b:0x949c3a91d0c62179" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Gato Preto</a></b> (4,6 ★, molto amato per musica e drink) o <b><a class="mappa" href="https://www.google.com/maps/place/Restaurante+Caleta/data=!4m2!3m1!1s0x94fa89e027f33cd:0xf0862bdfd6eedea0" target="_blank" rel="noopener noreferrer" title="Apri su Google Maps">Caleta</a></b> sul lungomare.</li>
@@ -598,7 +596,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
         </ul>
       </div>
     </div>
-    <h3>Locali a Mindelo</h3>
+    <h3 id="mus-locali-a-mindelo">Locali a Mindelo</h3>
     <div class="tablewrap">
       <table>
         <thead><tr><th>Locale</th><th>Musica</th><th>Quando</th><th>Note</th></tr></thead>
@@ -626,7 +624,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
     <p class="lead">I 18 luoghi salvati sulla mappa delle due isole, con la valutazione per questo viaggio. <a href="https://maps.app.goo.gl/vMGsBBRBeGpUFCs77" rel="noopener noreferrer" target="_blank">Apri la mappa</a>.</p>
     <div class="cols two">
       <div>
-        <h3 style="margin-top:0">São Vicente</h3>
+        <h3 id="luo-sao-vicente" style="margin-top:0">São Vicente</h3>
         <div class="tablewrap">
           <table style="min-width:0">
             <thead><tr><th>Luogo</th><th>Valutazione</th></tr></thead>
@@ -646,7 +644,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
         </div>
       </div>
       <div>
-        <h3 style="margin-top:0">Santo Antão</h3>
+        <h3 id="luo-santo-antao" style="margin-top:0">Santo Antão</h3>
         <div class="tablewrap">
           <table style="min-width:0">
             <thead><tr><th>Luogo</th><th>Valutazione</th></tr></thead>
@@ -672,7 +670,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
 
     <div class="cols two">
       <div class="card">
-        <h3>Meteo dei prossimi giorni</h3>
+        <h3 id="bag-meteo-dei-prossimi-giorn">Meteo dei prossimi giorni</h3>
         <p class="small muted">Previsioni consultate il 28 novembre 2026 (Open-Meteo, AccuWeather, 3bmeteo, timeanddate). Quelle dei giorni lontani possono cambiare: ricontrollarle prima di partire.</p>
         <ul>
           <li><b>Lisbona, 30 novembre</b>: 10–16 °C, asciutto, vento debole.</li>
@@ -694,7 +692,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card">
-        <h3>Regole del bagaglio</h3>
+        <h3 id="bag-regole-del-bagaglio">Regole del bagaglio</h3>
         <p class="small muted">Dati consultati il 28 novembre 2026; tra parentesi la fonte.</p>
         <ul>
           <li><b>Ryanair</b>: borsa gratuita 40×30×20 cm, senza limite di peso. Deve entrare sotto il sedile e dovete riuscire a portarla da soli; i 10 kg valgono solo per il trolley a pagamento (ryanair.com).</li>
@@ -708,7 +706,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
     </div>
 
-    <h3>Lista da spuntare</h3>
+    <h3 id="bag-lista-da-spuntare">Lista da spuntare</h3>
     <p class="small muted">Quantità a persona, per 13 giorni con il bucato a mano ogni 2–3 giorni. Le caselle restano salvate su questo telefono.</p>
     <div class="bgtotal">
       <span class="cnt" id="bg-total" aria-live="polite">0 / 55 presi</span>
@@ -717,7 +715,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
     <div class="cols two">
 
       <div class="card bgroup">
-        <h3>Da indossare in volo <span class="cnt" data-cnt="volo">0 / 4 presi</span></h3>
+        <h3 id="bag-da-indossare-in-volo">Da indossare in volo <span class="cnt" data-cnt="volo">0 / 4 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-scarpe-trail" data-g="volo"><span class="tx">Scarpe da trail <span class="muted small">Sono le più ingombranti: in volo si portano ai piedi. Suola scolpita per i sentieri sconnessi di Santo Antão.</span></span></label>
           <label class="chk"><input type="checkbox" id="bg-pantaloni" data-g="volo"><span class="tx">Pantaloni da trekking, meglio convertibili <span class="muted small">Con le gambe staccabili servono anche da pantaloncini.</span></span></label>
@@ -727,7 +725,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card bgroup">
-        <h3>Vestiti nello zaino <span class="cnt" data-cnt="vestiti">0 / 11 presi</span></h3>
+        <h3 id="bag-vestiti-nello-zaino">Vestiti nello zaino <span class="cnt" data-cnt="vestiti">0 / 11 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-magliette" data-g="vestiti"><span class="tx">3 magliette tecniche ad asciugatura rapida <span class="muted small">Si lavano la sera e al mattino sono asciutte.</span></span></label>
           <label class="chk"><input type="checkbox" id="bg-manichelunghe" data-g="vestiti"><span class="tx">1 maglia a maniche lunghe <span class="muted small">Per il sole sui sentieri e per la sera.</span></span></label>
@@ -744,14 +742,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card bgroup">
-        <h3>Scarpe <span class="cnt" data-cnt="scarpe">0 / 1 presi</span></h3>
+        <h3 id="bag-scarpe">Scarpe <span class="cnt" data-cnt="scarpe">0 / 1 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-sandali" data-g="scarpe"><span class="tx">Sandali o infradito <span class="muted small">Per il bagno, la doccia e la sera. Con le scarpe da trail ai piedi bastano due paia in tutto.</span></span></label>
         </div>
       </div>
 
       <div class="card bgroup">
-        <h3>Bagno e igiene (solidi, senza limiti sui liquidi) <span class="cnt" data-cnt="igiene">0 / 8 presi</span></h3>
+        <h3 id="bag-bagno-e-igiene">Bagno e igiene (solidi, senza limiti sui liquidi) <span class="cnt" data-cnt="igiene">0 / 8 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-marsiglia" data-g="igiene"><span class="tx">Sapone di Marsiglia solido <span class="muted small">Serve per il corpo e per il bucato.</span></span></label>
           <label class="chk"><input type="checkbox" id="bg-shampoo" data-g="igiene"><span class="tx">Shampoo solido</span></label>
@@ -765,7 +763,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card bgroup">
-        <h3>Salute <span class="cnt" data-cnt="salute">0 / 8 presi</span></h3>
+        <h3 id="bag-salute">Salute <span class="cnt" data-cnt="salute">0 / 8 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-cerotti" data-g="salute"><span class="tx">Cerotti</span></label>
           <label class="chk"><input type="checkbox" id="bg-compeed" data-g="salute"><span class="tx">Compeed <span class="muted small">Per le vesciche sui trekking, soprattutto nelle discese.</span></span></label>
@@ -779,7 +777,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card bgroup">
-        <h3>Documenti e soldi <span class="cnt" data-cnt="documenti">0 / 5 presi</span></h3>
+        <h3 id="bag-documenti-e-soldi">Documenti e soldi <span class="cnt" data-cnt="documenti">0 / 5 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-passaporto" data-g="documenti"><span class="tx">Passaporto valido 6 mesi <span class="muted small">Tre mesi per Viaggiare Sicuri, sei per la polizia di frontiera capoverdiana.</span></span></label>
           <label class="chk"><input type="checkbox" id="bg-ease" data-g="documenti"><span class="tx">Ricevuta EASE e tassa aeroportuale <span class="muted small">Stampata o salvata nel telefono, anche per l’uso senza rete.</span></span></label>
@@ -790,7 +788,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card bgroup">
-        <h3>Elettronica <span class="cnt" data-cnt="elettronica">0 / 6 presi</span></h3>
+        <h3 id="bag-elettronica">Elettronica <span class="cnt" data-cnt="elettronica">0 / 6 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-telefono" data-g="elettronica"><span class="tx">Telefono</span></label>
           <label class="chk"><input type="checkbox" id="bg-powerbank" data-g="elettronica"><span class="tx">Power bank <span class="muted small">Max 100 Wh (≈27.000 mAh), in cabina, max 2.</span></span></label>
@@ -802,7 +800,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card bgroup">
-        <h3>Per il bucato <span class="cnt" data-cnt="bucato">0 / 3 presi</span></h3>
+        <h3 id="bag-per-il-bucato">Per il bucato <span class="cnt" data-cnt="bucato">0 / 3 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-filo" data-g="bucato"><span class="tx">Filo di nylon o elastico da stendere <span class="muted small">Per stendere in camera il bucato fatto nel lavandino.</span></span></label>
           <label class="chk"><input type="checkbox" id="bg-mollette" data-g="bucato"><span class="tx">6 mollette o spille da balia</span></label>
@@ -811,7 +809,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card bgroup">
-        <h3>Per i trekking <span class="cnt" data-cnt="trekking">0 / 4 presi</span></h3>
+        <h3 id="bag-per-i-trekking">Per i trekking <span class="cnt" data-cnt="trekking">0 / 4 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-borraccia" data-g="trekking"><span class="tx">Borraccia da 1 litro <span class="muted small">Servono 2 litri a escursione: la seconda bottiglia si compra sul posto.</span></span></label>
           <label class="chk"><input type="checkbox" id="bg-frontale" data-g="trekking"><span class="tx">Frontale <span class="muted small">Per le partenze prima dell’alba e per i rientri tardi.</span></span></label>
@@ -821,7 +819,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card bgroup">
-        <h3>Comfort in volo <span class="cnt" data-cnt="comfort">0 / 2 presi</span></h3>
+        <h3 id="bag-comfort-in-volo">Comfort in volo <span class="cnt" data-cnt="comfort">0 / 2 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-tappi" data-g="comfort"><span class="tx">Tappi per le orecchie e mascherina <span class="muted small">I voli partono all’alba: il 30 novembre alle 05:45, l’1 dicembre alle 06:10.</span></span></label>
           <label class="chk"><input type="checkbox" id="bg-zip" data-g="comfort"><span class="tx">Qualche busta con chiusura a zip <span class="muted small">Una trasparente da 1 litro per i liquidi; le altre per il bagnato.</span></span></label>
@@ -829,7 +827,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card bgroup">
-        <h3>Da comprare sul posto <span class="cnt" data-cnt="posto">0 / 3 presi</span></h3>
+        <h3 id="bag-da-comprare-sul-posto">Da comprare sul posto <span class="cnt" data-cnt="posto">0 / 3 presi</span></h3>
         <div class="chklist">
           <label class="chk"><input type="checkbox" id="bg-acqua" data-g="posto"><span class="tx">Acqua <span class="muted small">Almeno 2 litri a persona per ogni escursione.</span></span></label>
           <label class="chk"><input type="checkbox" id="bg-solare2" data-g="posto"><span class="tx">Crema solare in più <span class="muted small">A Mindelo o a Lisbona, se la prima finisce.</span></span></label>
@@ -839,7 +837,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
     </div>
 
     <div class="card" style="margin-top:14px">
-      <h3>Consigli per lo zaino</h3>
+      <h3 id="bag-consigli-per-lo-zaino">Consigli per lo zaino</h3>
       <ul>
         <li>Arrotolare i vestiti, invece di piegarli: occupano meno posto e si sgualciscono meno.</li>
         <li>Usare cubi o sacchetti compressi, uno per i vestiti puliti e uno per quelli sporchi.</li>
@@ -857,7 +855,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
     <div class="cols two">
 
       <div class="card">
-        <h3>Documenti d’ingresso</h3>
+        <h3 id="pra-documenti-dingresso">Documenti d’ingresso</h3>
         <ul>
           <li>Visto: non serve per soggiorni fino a 30 giorni (Viaggiare Sicuri, scheda del 16 agosto 2026).</li>
           <li>Passaporto: Viaggiare Sicuri chiede almeno 3 mesi di validità oltre il soggiorno, la polizia di frontiera capoverdiana 6 mesi. Per sicurezza conviene averne 6.</li>
@@ -868,7 +866,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card">
-        <h3>Salute</h3>
+        <h3 id="pra-salute">Salute</h3>
         <ul>
           <li>Nessun vaccino obbligatorio per chi arriva dall’Italia; consigliati, sentito il medico, epatite A e B, e secondo alcune fonti tifo.</li>
           <li>Dengue, zika e chikungunya presenti nel Paese; per São Vicente e Santo Antão non ci sono dati specifici e la malaria non vi è segnalata. Repellente per le zanzare.</li>
@@ -876,7 +874,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card">
-        <h3>Soldi</h3>
+        <h3 id="pra-soldi">Soldi</h3>
         <ul>
           <li>Escudo capoverdiano (CVE), cambio fisso: 1 € = 110,265 CVE.</li>
           <li>Le carte funzionano negli alberghi principali e ai bancomat; molti ristoranti, negozi e alloggi piccoli vogliono contanti.</li>
@@ -885,7 +883,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card">
-        <h3>Telefono e dati</h3>
+        <h3 id="pra-telefono-e-dati">Telefono e dati</h3>
         <p class="small">Dati cercati in rete il 28 novembre 2026; tra parentesi la fonte.</p>
         <ul>
           <li><b>Lisbona</b>: la SIM italiana funziona in roaming UE, come a casa (europa.eu).</li>
@@ -907,7 +905,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card">
-        <h3>Meteo di dicembre</h3>
+        <h3 id="pra-meteo-di-dicembre">Meteo di dicembre</h3>
         <ul>
           <li>São Vicente: 21–27 °C, quasi niente pioggia, vento da nord-est costante.</li>
           <li>Santo Antão (costa): 18–23 °C; in quota e nella valle di Paúl più fresco, con nuvole e qualche pioggia.</li>
@@ -917,7 +915,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card">
-        <h3>Traghetto Mindelo–Porto Novo</h3>
+        <h3 id="pra-traghetto-mindeloporto-n">Traghetto Mindelo–Porto Novo</h3>
         <ul>
           <li>Due compagnie, CV Interilhas e Nôs Ferry, ciascuna con due corse al giorno per senso; circa un’ora.</li>
           <li>Circa 1.511 CVE <span class="cost">(14 €)</span> a persona, prezzo da confermare.</li>
@@ -927,7 +925,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
       </div>
 
       <div class="card">
-        <h3>Spese già note</h3>
+        <h3 id="pra-spese-gia-note">Spese già note</h3>
         <ul class="small cost">
           <li><b>A testa</b>: tassa aeroportuale d’ingresso 3.400 CVE <span class="cost">(31 €)</span>; traghetto andata e ritorno circa 3.000 CVE <span class="cost">(28 €)</span>; tartarughe con i pescatori circa 25 €; minibus da Ponta do Sol al porto circa 1.100 CVE <span class="cost">(10 €)</span>. In tutto circa 94 €.</li>
           <li><b>Trasporti locali (soluzioni più convenienti, divise in 4)</b>: taxi panoramico del 4 dicembre da Porto Novo a Paúl sulla strada di montagna 4.000–4.500 CVE <span class="cost">(36–41 € in tutto, <b>9–10 € a testa</b>; in alternativa <i>aluguer</i> costiero 3,60–4,50 € a testa)</span>; salita in taxi da Ribeira Grande a Cova 1.500–2.000 CVE <span class="cost">(14–18 € in tutto, <b>3,50–4,50 € a testa</b>)</span>; taxi Paúl → Xôxô → Ponta do Sol con sosta bagagli 2.500–3.000 CVE <span class="cost">(23–27 € in tutto, <b>6–7 € a testa</b>)</span>; taxi/aluguer Ponta do Sol → Porto Novo 3.500–4.000 CVE <span class="cost">(32–36 € in tutto, <b>8–9 € a testa</b>)</span>; aeroporto–Mindelo / Las Rochas 1.100–1.200 CVE <span class="cost">(10–12 € in tutto, <b>2,50–3 € a testa</b> a corsa)</span>; taxi cittadino Lazareto–centro/porto 250–300 CVE <span class="cost">(2,50–3 € in tutto, <b>0,60–0,75 € a testa</b>; a piedi: 4 km, 50 min)</span>.</li>
@@ -940,9 +938,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
 
   <section id="fonti">
     <h2>Fonti e crediti</h2>
-    <div class="cols two">
+    <div class="cols">
       <div class="card">
-        <h3>Fonti consultate</h3>
+        <h3 id="fon-fonti-consultate">Fonti consultate</h3>
         <ul class="small">
           <li>Viaggiare Sicuri: <a href="https://www.viaggiaresicuri.it/schede_paese/pdf/CPV.pdf" rel="noopener noreferrer" target="_blank">scheda Capo Verde</a></li>
           <li>Traghetti: <a href="https://www.cvinterilhas.cv/" rel="noopener noreferrer" target="_blank">cvinterilhas.cv</a>, <a href="https://nosferry.com/" rel="noopener noreferrer" target="_blank">nosferry.com</a>, <a href="https://bela-vista.net/Ferry.aspx" rel="noopener noreferrer" target="_blank">bela-vista.net</a>, <a href="https://www.capeverde.com/travel-tips/ferries" rel="noopener noreferrer" target="_blank">capeverde.com</a></li>
@@ -957,20 +955,6 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
           <li>Previsioni del 28 novembre 2026: <a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Open-Meteo</a>, <a href="https://www.accuweather.com/" rel="noopener noreferrer" target="_blank">AccuWeather</a>, <a href="https://www.3bmeteo.com/" rel="noopener noreferrer" target="_blank">3bmeteo</a>, <a href="https://www.timeanddate.com/weather/" rel="noopener noreferrer" target="_blank">timeanddate</a></li>
           <li>Clima di Cova e indice UV: <a href="https://www.discover-cape-verde.com/" rel="noopener noreferrer" target="_blank">discover-cape-verde.com</a>, <a href="https://capeverde.co.uk/" rel="noopener noreferrer" target="_blank">capeverde.co.uk</a>, <a href="https://nomadseason.com/" rel="noopener noreferrer" target="_blank">nomadseason.com</a>, <a href="https://www.travelscoop.co.uk/" rel="noopener noreferrer" target="_blank">travelscoop.co.uk</a></li>
           <li>Da leggere e guardare: <a href="https://www.iviaggidimanuel.com/2026/01/capo-verde-8-giorni-itinerario.html" rel="noopener noreferrer" target="_blank">itinerario di 8 giorni</a>, <a href="https://youtu.be/1VYaShH6Pww?is=IOQHhRdWSNLuhE59" rel="noopener noreferrer" target="_blank">video guida Santo Antão (YouTube)</a>, <a href="https://www.instagram.com/reel/Dej2QlIobMz/?dlrf=MWs1dDE0Z3Yza3Nqaw==" rel="noopener noreferrer" target="_blank">reel sentieri (Instagram)</a></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Crediti delle foto</h3>
-        <p class="small muted">Foto ridimensionate. Le licenze CC BY-SA richiedono di citare l’autore e di condividere con la stessa licenza.</p>
-        <ul class="credits">
-          <li>Copertina, <a href="https://commons.wikimedia.org/wiki/File:Mindelo,_S%C3%A3o_Vicente,_Cape_Verde_(16696353652).jpg" rel="noopener noreferrer" target="_blank">Mindelo, São Vicente</a>: Caroline Granycome, <a href="https://creativecommons.org/licenses/by-sa/2.0" rel="noopener noreferrer" target="_blank">CC BY-SA 2.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Praia_da_Laginha,_Mindelo,_S%C3%A3o_Vicente,_Cape_Verde,_2025.jpg" rel="noopener noreferrer" target="_blank">Praia da Laginha</a>: VanSky Studio, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a></li>
-          <li><a href="https://unsplash.com/photos/brown-turtle-swimming-underwater-L-2p8fapOA8" rel="noopener noreferrer" target="_blank">Tartaruga marina</a>: Wexor Tmg su Unsplash, <a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Estr._Ba%C3%ADa_das_Gatas_-_Calhau,_Cape_Verde_-_panoramio.jpg" rel="noopener noreferrer" target="_blank">Costa tra Calhau e Baía das Gatas</a>: Rainer Strehl, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener noreferrer" target="_blank">CC BY-SA 3.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Santo_Ant%C3%A3o_294A8976_Cova.jpg" rel="noopener noreferrer" target="_blank">Cratere di Cova</a>: Christian Pirkl, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Vale_do_Pa%C3%BAl,_Santo_Ant%C3%A3o,_Cape_Verde.jpg" rel="noopener noreferrer" target="_blank">Vale do Paúl</a>: CaptainDarwin, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Ponta_do_sol.JPG" rel="noopener noreferrer" target="_blank">Ponta do Sol</a>: Quiebrajano, <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="noopener noreferrer" target="_blank">CC BY-SA 3.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Stra%C3%9Fe_nach_Fontainhas,_Santo_Antao.JPG" rel="noopener noreferrer" target="_blank">Sentiero verso Fontainhas</a>: Herbert wie, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="noopener noreferrer" target="_blank">CC BY-SA 4.0</a></li>
         </ul>
       </div>
     </div>

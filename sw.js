@@ -1,10 +1,8 @@
-const CACHE = 'cv-v2';
+const CACHE = 'cv-v3';
 const PRECACHE = [
   '/', '/index.html', '/site.webmanifest',
   '/pwa/manifest-icon-192.maskable.png', '/pwa/manifest-icon-512.maskable.png',
-  '/pwa/apple-icon-180.png', '/pwa/favicon-196.png',
-  '/img/cova.jpg', '/img/fontainhas.jpg', '/img/gatas.jpg', '/img/laginha.jpg',
-  '/img/mindelo.jpg', '/img/paul.jpg', '/img/pontadosol.jpg', '/img/tartaruga.jpg'
+  '/pwa/apple-icon-180.png', '/pwa/favicon-196.png'
 ];
 
 self.addEventListener('install', (e) => {
