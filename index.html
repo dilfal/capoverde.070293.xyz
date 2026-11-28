@@ -165,6 +165,17 @@ figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;color
 .cost{font-size:.82em;color:var(--muted);font-weight:400}
 .credits li{font-size:.85rem;color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-size:.9rem}
+
+.bgtotal{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 14px;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.cnt{font-size:.82rem;font-weight:600;color:var(--ok);background:var(--ok-soft);border-radius:999px;padding:3px 10px;white-space:nowrap;margin-left:6px;vertical-align:middle}
+.bgtotal .cnt{font-size:1rem;margin-left:0}
+.reset{font:inherit;font-size:.92rem;color:var(--earth);background:var(--earth-soft);border:1px solid var(--earth);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.chklist{display:grid}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;min-height:44px;border-bottom:1px solid var(--line);cursor:pointer}
+.chklist .chk:last-child{border-bottom:0}
+.chk input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--ok);cursor:pointer}
+.chk .tx{flex:1;min-width:0}
+.chk input:checked+.tx{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -185,6 +196,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
     <a href="#mangiare">Dove mangiare</a>
     <a href="#musica">Musica dal vivo</a>
     <a href="#luoghi">Luoghi</a>
+    <a href="#bagaglio">Cosa portare</a>
     <a href="#pratico">Informazioni pratiche</a>
     <a href="#fonti">Fonti</a>
   </div>
@@ -654,6 +666,191 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
     </div>
   </section>
 
+  <section id="bagaglio">
+    <h2>Cosa portare</h2>
+    <p class="lead">Uno zaino a testa, 40×30×20 cm, la borsa gratuita sotto il sedile. Meteo e regole sono qui sotto.</p>
+
+    <div class="cols two">
+      <div class="card">
+        <h3>Meteo dei prossimi giorni</h3>
+        <p class="small muted">Previsioni consultate il 28 novembre 2026 (Open-Meteo, AccuWeather, 3bmeteo, timeanddate). Quelle dei giorni lontani possono cambiare: ricontrollarle prima di partire.</p>
+        <ul>
+          <li><b>Lisbona, 30 novembre</b>: 10–16 °C, asciutto, vento debole.</li>
+          <li><b>Lisbona, 1° dicembre</b>: 9–16 °C, nubi e schiarite, niente pioggia. Verso le 05:00 circa 10–11 °C, alba alle 07:35.</li>
+          <li><b>Mindelo, dall’1 al 12 dicembre</b>: massime 25–29 °C, minime 21–24 °C. Alisei da est e nord-est a 15–33 km/h, pioggia quasi assente.</li>
+          <li><b>Santo Antão</b>: Ponta do Sol 20–28 °C, Paúl 16–24 °C. Secco dal 4 al 7 dicembre, qualche pioggia l’8 (2,4 mm a Paúl).</li>
+          <li><b>Cova, intorno a 1.100 m</b>: 16–20 °C di giorno, 12–15 °C di notte, spesso nebbia e pioviggine portate dagli alisei. È il clima medio, non una previsione (discover-cape-verde.com, capeverde.co.uk).</li>
+          <li><b>Indice UV a dicembre</b>: da 6 a 9, molto alto; ci si scotta in circa 15 minuti nelle ore centrali (nomadseason.com, travelscoop.co.uk).</li>
+        </ul>
+        <p class="small muted">Per i giorni senza previsioni vale la climatologia di dicembre: São Vicente 21–27 °C con vento da nord-est; Santo Antão più fresco in quota, con nuvole e qualche pioggia nella valle di Paúl e intorno alla Cova.</p>
+        <div class="note"><b>Cosa cambia nel bagaglio:</b>
+          <ul>
+            <li>Il 30 novembre e l’1 dicembre, all’alba e sull’aereo, fa circa 10 °C: in volo pantaloni lunghi, pile o piumino leggero e giacca.</li>
+            <li>Per il trekking dalla Cova a Paúl servono pile e giacca antivento e antipioggia nello zaino: in alto fanno 12–20 °C, con nebbia e pioviggine.</li>
+            <li>Con UV fino a 9 servono SPF 50 e un cappello con tesa. Per il vento, meglio un cappello con cordino.</li>
+            <li>Per il resto del viaggio bastano vestiti estivi leggeri.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Regole del bagaglio</h3>
+        <p class="small muted">Dati consultati il 28 novembre 2026; tra parentesi la fonte.</p>
+        <ul>
+          <li><b>Ryanair</b>: borsa gratuita 40×30×20 cm, senza limite di peso. Deve entrare sotto il sedile e dovete riuscire a portarla da soli; i 10 kg valgono solo per il trolley a pagamento (ryanair.com).</li>
+          <li><b>easyJet</b>: borsa gratuita 45×36×20 cm, massimo 15 kg. Lo zaino da 40×30×20 rientra (easyjet.com).</li>
+          <li><b>Liquidi a Bologna (BLQ)</b>: dal 28 luglio 2025 gli scanner nuovi ammettono contenitori fino a 2 litri, senza busta (bologna-airport.it).</li>
+          <li><b>Liquidi a Lisbona (LIS)</b>: resta il limite di 100 ml per flacone, in una busta trasparente da 1 litro da estrarre ai controlli. Vale anche al ritorno, nel cambio a Lisbona (ana.pt).</li>
+          <li><b>In pratica</b>: preparare tutto secondo la regola dei 100 ml e preferire i prodotti solidi.</li>
+          <li><b>Power bank</b>: solo in cabina, mai in stiva né in cappelliera: addosso o sotto il sedile. Massimo 100 Wh (circa 27.000 mAh), massimo 2 a persona. Ryanair permette di ricaricare il telefono, tranne durante rullaggio, decollo e atterraggio; easyJet vieta di usarlo a bordo (ryanair.com, easyjet.com).</li>
+          <li><b>Prese a Capo Verde</b>: tipo C e F, 230 V e 50 Hz. Le spine italiane a due poli (tipo C) entrano senza adattatore; quelle a tre poli in linea (tipo L) e le Schuko grandi richiedono un adattatore (worldstandards.eu, CIA World Factbook).</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Lista da spuntare</h3>
+    <p class="small muted">Quantità a persona, per 13 giorni con il bucato a mano ogni 2–3 giorni. Le caselle restano salvate su questo telefono.</p>
+    <div class="bgtotal">
+      <span class="cnt" id="bg-total" aria-live="polite">0 / 55 presi</span>
+      <button type="button" class="reset" id="bg-reset">Azzera</button>
+    </div>
+    <div class="cols two">
+
+      <div class="card bgroup">
+        <h3>Da indossare in volo <span class="cnt" data-cnt="volo">0 / 4 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-scarpe-trail" data-g="volo"><span class="tx">Scarpe da trail <span class="muted small">Sono le più ingombranti: in volo si portano ai piedi. Suola scolpita per i sentieri sconnessi di Santo Antão.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-pantaloni" data-g="volo"><span class="tx">Pantaloni da trekking, meglio convertibili <span class="muted small">Con le gambe staccabili servono anche da pantaloncini.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-pile" data-g="volo"><span class="tx">Pile o piumino leggero <span class="muted small">Serve all’alba a Lisbona e la sera in quota.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-giacca" data-g="volo"><span class="tx">Giacca antivento e antipioggia <span class="muted small">Pesa poco. Per il vento di Mindelo e le nuvole intorno a Cova e a Paúl.</span></span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Vestiti nello zaino <span class="cnt" data-cnt="vestiti">0 / 11 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-magliette" data-g="vestiti"><span class="tx">3 magliette tecniche ad asciugatura rapida <span class="muted small">Si lavano la sera e al mattino sono asciutte.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-manichelunghe" data-g="vestiti"><span class="tx">1 maglia a maniche lunghe <span class="muted small">Per il sole sui sentieri e per la sera.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-pantaloncini" data-g="vestiti"><span class="tx">1 paio di pantaloncini <span class="muted small">Per Mindelo e la costa: il caldo c’è anche in dicembre.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-sera" data-g="vestiti"><span class="tx">1 cambio leggero per la sera <span class="muted small">Una maglia e un pantalone puliti, da tenere per cena.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-slip" data-g="vestiti"><span class="tx">4 slip o boxer <span class="muted small">Uno in più dei giorni tra due bucati.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-calze" data-g="vestiti"><span class="tx">3–4 paia di calze tecniche o di lana merino <span class="muted small">Il merino non puzza e asciuga in fretta; utili per le salite.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-costume" data-g="vestiti"><span class="tx">1 costume <span class="muted small">Solo bagno al mare, niente snorkeling.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-telo" data-g="vestiti"><span class="tx">1 telo in microfibra <span class="muted small">Asciuga presto e sta in poco spazio.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-cappello" data-g="vestiti"><span class="tx">Cappello con tesa</span></label>
+          <label class="chk"><input type="checkbox" id="bg-occhiali" data-g="vestiti"><span class="tx">Occhiali da sole</span></label>
+          <label class="chk"><input type="checkbox" id="bg-pigiama" data-g="vestiti"><span class="tx">Pigiama leggero</span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Scarpe <span class="cnt" data-cnt="scarpe">0 / 1 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-sandali" data-g="scarpe"><span class="tx">Sandali o infradito <span class="muted small">Per il bagno, la doccia e la sera. Con le scarpe da trail ai piedi bastano due paia in tutto.</span></span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Bagno e igiene (solidi, senza limiti sui liquidi) <span class="cnt" data-cnt="igiene">0 / 8 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-marsiglia" data-g="igiene"><span class="tx">Sapone di Marsiglia solido <span class="muted small">Serve per il corpo e per il bucato.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-shampoo" data-g="igiene"><span class="tx">Shampoo solido</span></label>
+          <label class="chk"><input type="checkbox" id="bg-deodorante" data-g="igiene"><span class="tx">Deodorante stick</span></label>
+          <label class="chk"><input type="checkbox" id="bg-dentifricio" data-g="igiene"><span class="tx">Dentifricio in pastiglie o tubetto da 100 ml <span class="muted small">Il tubetto va nella busta dei liquidi.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-spazzolino" data-g="igiene"><span class="tx">Spazzolino</span></label>
+          <label class="chk"><input type="checkbox" id="bg-crema" data-g="igiene"><span class="tx">Crema solare SPF 50 da 100 ml <span class="muted small">A Capo Verde il sole è forte anche con il vento: UV fino a 9. Da ricomprare a Mindelo o a Lisbona.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-repellente" data-g="igiene"><span class="tx">Repellente per zanzare in stick o da 100 ml <span class="muted small">A Capo Verde ci sono dengue e zika. Se è liquido, va nella busta.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-labbra" data-g="igiene"><span class="tx">Stick labbra con filtro solare</span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Salute <span class="cnt" data-cnt="salute">0 / 8 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-cerotti" data-g="salute"><span class="tx">Cerotti</span></label>
+          <label class="chk"><input type="checkbox" id="bg-compeed" data-g="salute"><span class="tx">Compeed <span class="muted small">Per le vesciche sui trekking, soprattutto nelle discese.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-disinfettante" data-g="salute"><span class="tx">Disinfettante <span class="muted small">Una piccola confezione, meglio se in salviette.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-antidolorifico" data-g="salute"><span class="tx">Antidolorifico</span></label>
+          <label class="chk"><input type="checkbox" id="bg-antidiarroico" data-g="salute"><span class="tx">Antidiarroico</span></label>
+          <label class="chk"><input type="checkbox" id="bg-sali" data-g="salute"><span class="tx">Sali minerali <span class="muted small">Utili dopo una giornata di sudore e di cammino.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-farmaci" data-g="salute"><span class="tx">Farmaci personali <span class="muted small">Nel bagaglio a mano, nella confezione originale.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-ricetta" data-g="salute"><span class="tx">Copia della ricetta <span class="muted small">Per spiegare i farmaci personali, se serve.</span></span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Documenti e soldi <span class="cnt" data-cnt="documenti">0 / 5 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-passaporto" data-g="documenti"><span class="tx">Passaporto valido 6 mesi <span class="muted small">Tre mesi per Viaggiare Sicuri, sei per la polizia di frontiera capoverdiana.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-ease" data-g="documenti"><span class="tx">Ricevuta EASE e tassa aeroportuale <span class="muted small">Stampata o salvata nel telefono, anche per l’uso senza rete.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-carte" data-g="documenti"><span class="tx">Carte <span class="muted small">Su Santo Antão i bancomat sono pochi.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-contanti" data-g="documenti"><span class="tx">Un po’ di euro in contanti <span class="muted small">Per il cambio a Mindelo prima del traghetto.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-fotodoc" data-g="documenti"><span class="tx">Foto dei documenti nel telefono</span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Elettronica <span class="cnt" data-cnt="elettronica">0 / 6 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-telefono" data-g="elettronica"><span class="tx">Telefono</span></label>
+          <label class="chk"><input type="checkbox" id="bg-powerbank" data-g="elettronica"><span class="tx">Power bank <span class="muted small">Max 100 Wh (≈27.000 mAh), in cabina, max 2.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-caricatore" data-g="elettronica"><span class="tx">Caricatore unico a più porte <span class="muted small">Uno solo per tutti i telefoni e il power bank.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-cavi" data-g="elettronica"><span class="tx">Cavi</span></label>
+          <label class="chk"><input type="checkbox" id="bg-auricolari" data-g="elettronica"><span class="tx">Auricolari</span></label>
+          <label class="chk"><input type="checkbox" id="bg-adattatore" data-g="elettronica"><span class="tx">Adattatore, solo se serve <span class="muted small">Serve solo se il caricatore ha la spina a 3 poli (tipo L).</span></span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Per il bucato <span class="cnt" data-cnt="bucato">0 / 3 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-filo" data-g="bucato"><span class="tx">Filo di nylon o elastico da stendere <span class="muted small">Per stendere in camera il bucato fatto nel lavandino.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-mollette" data-g="bucato"><span class="tx">6 mollette o spille da balia</span></label>
+          <label class="chk"><input type="checkbox" id="bg-tappo" data-g="bucato"><span class="tx">Tappo universale per il lavandino <span class="muted small">Piatto, pesa quasi niente.</span></span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Per i trekking <span class="cnt" data-cnt="trekking">0 / 4 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-borraccia" data-g="trekking"><span class="tx">Borraccia da 1 litro <span class="muted small">Servono 2 litri a escursione: la seconda bottiglia si compra sul posto.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-frontale" data-g="trekking"><span class="tx">Frontale <span class="muted small">Per le partenze prima dell’alba e per i rientri tardi.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-mappe" data-g="trekking"><span class="tx">Mappe offline scaricate <span class="muted small">Sui sentieri e nelle valli alte il segnale può mancare.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-stagno" data-g="trekking"><span class="tx">Sacchetto stagno per il telefono <span class="muted small">Per le nuvole e per gli spruzzi.</span></span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Comfort in volo <span class="cnt" data-cnt="comfort">0 / 2 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-tappi" data-g="comfort"><span class="tx">Tappi per le orecchie e mascherina <span class="muted small">I voli partono all’alba: il 30 novembre alle 05:45, l’1 dicembre alle 06:10.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-zip" data-g="comfort"><span class="tx">Qualche busta con chiusura a zip <span class="muted small">Una trasparente da 1 litro per i liquidi; le altre per il bagnato.</span></span></label>
+        </div>
+      </div>
+
+      <div class="card bgroup">
+        <h3>Da comprare sul posto <span class="cnt" data-cnt="posto">0 / 3 presi</span></h3>
+        <div class="chklist">
+          <label class="chk"><input type="checkbox" id="bg-acqua" data-g="posto"><span class="tx">Acqua <span class="muted small">Almeno 2 litri a persona per ogni escursione.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-solare2" data-g="posto"><span class="tx">Crema solare in più <span class="muted small">A Mindelo o a Lisbona, se la prima finisce.</span></span></label>
+          <label class="chk"><input type="checkbox" id="bg-sim" data-g="posto"><span class="tx">SIM Alou <span class="muted small">A Mindelo il 1° dicembre, con il passaporto.</span></span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Consigli per lo zaino</h3>
+      <ul>
+        <li>Arrotolare i vestiti, invece di piegarli: occupano meno posto e si sgualciscono meno.</li>
+        <li>Usare cubi o sacchetti compressi, uno per i vestiti puliti e uno per quelli sporchi.</li>
+        <li>I vestiti più pesanti si indossano in volo: scarpe, pantaloni, pile e giacca.</li>
+        <li>La busta dei liquidi sta in cima, per tirarla fuori subito ai controlli di Lisbona.</li>
+        <li>Lo zaino fa anche da zaino per i trekking: borraccia e giacca in alto, a portata di mano.</li>
+        <li>Pesarlo a casa: easyJet ammette 15 kg, e lo zaino deve restare portabile da soli.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="pratico">
     <h2>Informazioni pratiche</h2>
     <p class="lead">Dati cercati in rete il 14 novembre 2026; tra parentesi la fonte.</p>
@@ -755,6 +952,10 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
           <li>São Vicente e tartarughe: <a href="https://www.bartsboekje.com/en/bezienswaardigheden-sao-vicente-kaapverdie/" rel="noopener noreferrer" target="_blank">Bart’s Boekje</a>, <a href="https://www.cabomundo.com/activities-sao-vicente/boat-trip-turtle-tour" rel="noopener noreferrer" target="_blank">Cabo Mundo</a></li>
           <li>Musica dal vivo: <a href="https://thetripverdict.com/cape-verde-live-music-venues" rel="noopener noreferrer" target="_blank">The Trip Verdict</a>, <a href="https://www.bartsboekje.com/en/mindelo-sao-vicente-bars-live-muziek" rel="noopener noreferrer" target="_blank">Bart’s Boekje</a>, <a href="https://en.wikivoyage.org/wiki/Mindelo" rel="noopener noreferrer" target="_blank">Wikivoyage Mindelo</a></li>
           <li>Meteo: <a href="https://weatherspark.com/y/31474/Average-Weather-in-Mindelo-Cape-Verde-Year-Round" rel="noopener noreferrer" target="_blank">WeatherSpark</a></li>
+          <li>Bagaglio e regole: <a href="https://www.ryanair.com/" rel="noopener noreferrer" target="_blank">ryanair.com</a>, <a href="https://www.easyjet.com/en/policy/cabin-bags-faqs" rel="noopener noreferrer" target="_blank">easyjet.com</a>, <a href="https://www.bologna-airport.it/" rel="noopener noreferrer" target="_blank">bologna-airport.it</a>, <a href="https://www.ana.pt/" rel="noopener noreferrer" target="_blank">ana.pt</a></li>
+          <li>Prese elettriche: <a href="https://www.worldstandards.eu/electricity/plug-voltage-by-country/cape-verde/" rel="noopener noreferrer" target="_blank">worldstandards.eu</a>, <a href="https://www.cia.gov/the-world-factbook/static/901efe94a69f588c3540c8435ee7e2d1/CV-travel-facts.pdf" rel="noopener noreferrer" target="_blank">CIA World Factbook</a></li>
+          <li>Previsioni del 28 novembre 2026: <a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Open-Meteo</a>, <a href="https://www.accuweather.com/" rel="noopener noreferrer" target="_blank">AccuWeather</a>, <a href="https://www.3bmeteo.com/" rel="noopener noreferrer" target="_blank">3bmeteo</a>, <a href="https://www.timeanddate.com/weather/" rel="noopener noreferrer" target="_blank">timeanddate</a></li>
+          <li>Clima di Cova e indice UV: <a href="https://www.discover-cape-verde.com/" rel="noopener noreferrer" target="_blank">discover-cape-verde.com</a>, <a href="https://capeverde.co.uk/" rel="noopener noreferrer" target="_blank">capeverde.co.uk</a>, <a href="https://nomadseason.com/" rel="noopener noreferrer" target="_blank">nomadseason.com</a>, <a href="https://www.travelscoop.co.uk/" rel="noopener noreferrer" target="_blank">travelscoop.co.uk</a></li>
           <li>Da leggere e guardare: <a href="https://www.iviaggidimanuel.com/2026/01/capo-verde-8-giorni-itinerario.html" rel="noopener noreferrer" target="_blank">itinerario di 8 giorni</a>, <a href="https://youtu.be/1VYaShH6Pww?is=IOQHhRdWSNLuhE59" rel="noopener noreferrer" target="_blank">video guida Santo Antão (YouTube)</a>, <a href="https://www.instagram.com/reel/Dej2QlIobMz/?dlrf=MWs1dDE0Z3Yza3Nqaw==" rel="noopener noreferrer" target="_blank">reel sentieri (Instagram)</a></li>
         </ul>
       </div>
@@ -782,5 +983,29 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
 </footer>
 
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{})}</script>
+<script>
+(function(){
+  var KEY='cv-bagaglio',state={};
+  function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o==='object')state=o;}}catch(e){state={};}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  var boxes=[].slice.call(document.querySelectorAll('#bagaglio input[type=checkbox]'));
+  function counts(){
+    var per={},tot=0;
+    boxes.forEach(function(b){var g=b.getAttribute('data-g');per[g]=per[g]||{n:0,t:0};per[g].t++;if(b.checked){per[g].n++;tot++;}});
+    Object.keys(per).forEach(function(g){var el=document.querySelector('[data-cnt="'+g+'"]');if(el)el.textContent=per[g].n+' / '+per[g].t+' presi';});
+    var t=document.getElementById('bg-total');if(t)t.textContent=tot+' / '+boxes.length+' presi';
+  }
+  load();
+  boxes.forEach(function(b){
+    b.checked=state[b.id]===true;
+    b.addEventListener('change',function(){if(b.checked)state[b.id]=true;else delete state[b.id];save();counts();});
+  });
+  var r=document.getElementById('bg-reset');
+  if(r)r.addEventListener('click',function(){
+    if(confirm('Azzerare tutta la lista?')){state={};boxes.forEach(function(b){b.checked=false;});save();counts();}
+  });
+  counts();
+})();
+</script>
 </body>
 </html>
