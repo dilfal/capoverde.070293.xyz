@@ -177,6 +177,18 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
 .chk input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--ok);cursor:pointer}
 .chk .tx{flex:1;min-width:0}
 .chk input:checked+.tx{color:var(--muted)}
+.convertitore{margin-top:18px;border-color:var(--sea);border-width:2px}
+.convertitore h2{margin:0 0 10px}
+.conv-campi{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.conv-campi label{display:block;font-size:.9rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.conv-campi input{width:100%;box-sizing:border-box;min-height:56px;font:inherit;font-size:1.6rem;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 12px}
+.conv-campi input:focus{outline:2px solid var(--sea);outline-offset:1px}
+.conv-freccia{font-size:1.6rem;color:var(--sea);padding-bottom:12px;text-align:center}
+@media(max-width:560px){.conv-campi{grid-template-columns:1fr}.conv-freccia{padding:0;line-height:1;transform:rotate(90deg)}}
+.conv-rapidi{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.conv-rapidi .et{font-size:.88rem;color:var(--muted);flex-basis:100%}
+.conv-rapidi button{font:inherit;font-size:1rem;color:var(--sea);background:var(--sea-soft);border:1px solid var(--sea);border-radius:999px;padding:8px 14px;min-height:44px;min-width:44px;cursor:pointer}
+.conv-nota{margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -221,9 +233,23 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
 
   <p class="small muted" style="margin-top:12px">I luoghi sottolineati con il puntino aprono Google Maps.</p>
 
+  <section id="convertitore" class="card convertitore">
+    <h2>Convertitore euro ↔ escudo</h2>
+    <div class="conv-campi">
+      <div><label for="conv-e">Euro (€)</label><input id="conv-e" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+      <div class="conv-freccia" aria-hidden="true">⇄</div>
+      <div><label for="conv-c">Escudo (CVE)</label><input id="conv-c" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>
+    </div>
+    <div class="conv-rapidi" aria-label="Importi rapidi in euro"><span class="et">Euro</span><button type="button" data-e="1">1 €</button><button type="button" data-e="5">5 €</button><button type="button" data-e="10">10 €</button><button type="button" data-e="20">20 €</button><button type="button" data-e="50">50 €</button><button type="button" data-e="100">100 €</button></div>
+    <div class="conv-rapidi" aria-label="Importi rapidi in escudo"><span class="et">Escudo (CVE)</span><button type="button" data-c="100">100</button><button type="button" data-c="500">500</button><button type="button" data-c="1000">1.000</button><button type="button" data-c="2000">2.000</button><button type="button" data-c="5000">5.000</button></div>
+    <p class="small muted conv-nota" id="conv-perdita" aria-live="polite"></p>
+    <p class="small conv-nota">Cambio fisso della Banca di Capo Verde, ancorato all’euro: 1 € = 110,265 CVE (100 CVE ≈ 0,91 €).</p>
+  </section>
+
   <nav class="indice" id="indice" aria-label="Indice">
     <h2>Indice</h2>
     <ul class="l1s">
+      <li class="l1"><a class="solo" href="#convertitore">Convertitore euro ↔ escudo</a></li>
       <li class="l1"><a class="solo" href="#voli">Voli</a></li>
       <li class="l1"><a class="solo" href="#programma">Dove siamo quando</a></li>
       <li class="l1"><details open><summary><a href="#giorni">Giorno per giorno</a></summary><ul><li><a href="#g-30nov-lisbona">30 nov · Lisbona</a></li><li><a href="#g-1dic-arrivo-a-sao-vicente">1 dic · Arrivo a São Vicente</a></li><li><a href="#g-2dic-giro-del-lato-est">2 dic · Giro del lato est di São Vicente</a></li><li><a href="#g-3dic-mindelo">3 dic · Mindelo</a></li><li><a href="#g-4dic-traghetto-e-strada">4 dic · Traghetto e strada di montagna verso…</a></li><li><a href="#g-5-7dic-valle-di-paul">5–7 dic · Valle di Paúl</a></li><li><a href="#g-8dic-da-paul-a-ponta-do">8 dic · Da Paúl a Ponta do Sol</a></li><li><a href="#g-9dic-fontainhas">9 dic · Fontainhas</a></li><li><a href="#g-10dic-ritorno-a-sao">10 dic · Ritorno a São Vicente</a></li><li><a href="#g-11dic-mindelo-giorno">11 dic · Mindelo, giorno libero</a></li><li><a href="#g-12dic-rientro">12 dic · Rientro</a></li></ul></details></li>
@@ -1083,6 +1109,46 @@ footer{border-top:1px solid var(--line);padding:22px 0 calc(40px + env(safe-area
   <div class="wrap">Programma in aggiornamento: prezzi, orari e disponibilità vanno riconfermati a ridosso della partenza.</div>
 </footer>
 
+<script>
+(function(){
+var CAMBIO=110.265;
+function parseNum(t){
+  t=String(t==null?'':t).replace(/[\s  ]/g,'');
+  if(!t)return null;
+  if(t.indexOf(',')>-1){t=t.replace(/\./g,'').replace(',','.');}
+  else if(/^\d{1,3}(\.\d{3})+$/.test(t)){t=t.replace(/\./g,'');}
+  if(!/^\d*\.?\d*$/.test(t)||t==='.')return null;
+  var n=parseFloat(t);
+  return isFinite(n)?n:null;
+}
+var nfE=new Intl.NumberFormat('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'});
+var nfC=new Intl.NumberFormat('it-IT',{minimumFractionDigits:0,maximumFractionDigits:0,useGrouping:'always'});
+function fmtE(n){return nfE.format(n);}
+function fmtC(n){return nfC.format(n);}
+function perdita(euro){
+  var giusto=euro*CAMBIO,dato=euro*100,meno=giusto-dato;
+  return {giusto:giusto,dato:dato,meno:meno,menoEuro:meno/CAMBIO};
+}
+var ie=document.getElementById('conv-e'),ic=document.getElementById('conv-c'),np=document.getElementById('conv-perdita');
+if(!ie||!ic||!np)return;
+function nota(euro){
+  if(euro==null||euro<=0){np.textContent='Se pagate in euro e contano 1 € = 100 CVE invece del cambio fisso, perdete circa il 9%.';return;}
+  var q=perdita(euro);
+  np.textContent='Se pagate in euro e contano 1 € = 100 CVE, per '+fmtE(euro)+' € vi danno '+fmtC(q.dato)+' CVE invece di '+fmtC(q.giusto)+': '+fmtC(q.meno)+' CVE in meno (circa '+fmtE(q.menoEuro)+' €).';
+}
+function daEuro(){var n=parseNum(ie.value);ic.value=n==null?'':fmtC(n*CAMBIO);nota(n);}
+function daCve(){var n=parseNum(ic.value);var e=n==null?null:n/CAMBIO;ie.value=e==null?'':fmtE(e);nota(e);}
+ie.addEventListener('input',daEuro);
+ic.addEventListener('input',daCve);
+document.querySelectorAll('.conv-rapidi button').forEach(function(b){
+  b.addEventListener('click',function(){
+    if(b.dataset.e){ie.value=fmtE(+b.dataset.e);daEuro();}
+    else{ic.value=fmtC(+b.dataset.c);daCve();}
+  });
+});
+nota(null);
+})();
+</script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(()=>{})}</script>
 <script>
 (function(){
