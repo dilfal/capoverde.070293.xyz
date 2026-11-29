@@ -1,4 +1,4 @@
-const CACHE = 'cv-v7';
+const CACHE = 'cv-v8';
 const PRECACHE = [
   '/', '/index.html', '/site.webmanifest',
   '/pwa/manifest-icon-192.maskable.png', '/pwa/manifest-icon-512.maskable.png',
